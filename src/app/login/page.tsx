@@ -6,8 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Github } from "lucide-react";
 import { signIn } from "next-auth/react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function LoginPage() {
+  const [isLoading, setIsLoading] = useState(false);
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md">
@@ -20,23 +23,41 @@ export default function LoginPage() {
         <CardContent>
           <form onSubmit={async (e) => {
             e.preventDefault();
+            setIsLoading(true);
             const formData = new FormData(e.currentTarget);
-            await signIn("credentials", {
-              username: formData.get("username"),
-              password: formData.get("password"),
-              callbackUrl: "/admin",
-            });
+            try {
+              const result = await signIn("credentials", {
+                username: formData.get("username"),
+                password: formData.get("password"),
+                callbackUrl: "/admin",
+                redirect: false,
+              });
+
+              if (result?.error) {
+                toast.error("Invalid credentials");
+              } else if (result?.ok) {
+                toast.success("Login successful");
+                window.location.href = "/admin";
+              } else {
+                toast.error("Something went wrong");
+              }
+            } catch (error) {
+              console.error("Login error:", error);
+              toast.error("An unexpected error occurred");
+            } finally {
+              setIsLoading(false);
+            }
           }} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="username">Username</Label>
-              <Input id="username" name="username" type="text" placeholder="admin" required />
+              <Input id="username" name="username" type="text" placeholder="admin" required disabled={isLoading} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required />
+              <Input id="password" name="password" type="password" required disabled={isLoading} />
             </div>
-            <Button type="submit" className="w-full">
-              Sign In
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
 
