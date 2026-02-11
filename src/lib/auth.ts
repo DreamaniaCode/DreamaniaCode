@@ -33,7 +33,7 @@ try {
 
 export const authOptions: AuthOptions = {
   // Only use adapter if initialized successfully
-  adapter: adapter,
+  // adapter: adapter,
   providers: [
     // We will use GitHub for simplicity, but you can add others like Google, Email, etc.
     GitHubProvider({
