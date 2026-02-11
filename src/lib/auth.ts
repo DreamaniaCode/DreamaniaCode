@@ -99,7 +99,6 @@ export const authOptions: AuthOptions = {
       return token;
     },
   },
-},
   debug: true, // Enable debug messages for development
 };
 
