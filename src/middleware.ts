@@ -2,7 +2,10 @@ import { withAuth } from "next-auth/middleware";
 
 export default withAuth({
     callbacks: {
-        authorized: ({ token }) => !!token,
+        authorized: ({ token }) => {
+            console.log("Middleware authorized callback:", { hasToken: !!token, token });
+            return !!token;
+        },
     },
 });
 
