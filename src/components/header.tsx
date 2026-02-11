@@ -19,11 +19,11 @@ export function Header({ className }: { className?: string }) {
         <Link href="/" className="flex items-center space-x-3 group">
           <div className="relative">
             <Image
-              src="/logo-dreamania-code.png"
+              src="/logo-dreamania-code.svg"
               alt="DREAMANIA CODE Logo"
-              width={180}
-              height={32}
-              className="h-8 w-auto transition-transform group-hover:scale-105 dark:invert"
+              width={250}
+              height={50}
+              className="h-10 w-auto transition-transform group-hover:scale-105 dark:invert"
             />
           </div>
         </Link>
