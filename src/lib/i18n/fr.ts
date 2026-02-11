@@ -1,0 +1,107 @@
+export const fr = {
+    nav: {
+        services: "Services",
+        projects: "Portfolio",
+        about: "À propos",
+        contact: "Contact",
+    },
+    hero: {
+        badge: "Agence de Développement Web Full-Stack",
+        title_prefix: "DREAMANIA",
+        title_suffix: "CODE",
+        description: "Création d'expériences numériques exceptionnelles avec des technologies de pointe. Du concept au déploiement, nous construisons des solutions évolutives.",
+        cta_primary: "Démarrer un projet",
+        cta_secondary: "Voir le portfolio",
+        lead_placeholder: "Entrez votre email ou numéro de téléphone...",
+        lead_button: "Commencer",
+        lead_sub: "Laissez vos coordonnées et nous vous contacterons pour discuter de votre projet.",
+    },
+    services: {
+        title: "Nos Services",
+        subtitle: "Des solutions numériques complètes adaptées aux besoins de votre entreprise",
+        items: {
+            web: {
+                title: "Développement Web Sur Mesure",
+                desc: "Sites web et applications web haute performance construits avec des technologies modernes comme Next.js et React.",
+            },
+            app: {
+                title: "Développement d'Applications Mobiles",
+                desc: "Applications mobiles natives et multiplateformes pour iOS et Android utilisant React Native et Flutter.",
+            },
+            cloud: {
+                title: "Solutions Cloud",
+                desc: "Infrastructure cloud évolutive, gestion de serveurs et services DevOps sur AWS, Azure et Google Cloud.",
+            },
+            uiux: {
+                title: "Design UI/UX",
+                desc: "Design centré sur l'utilisateur créant des expériences numériques intuitives et engageantes.",
+            },
+        },
+    },
+    projects: {
+        title: "Projets en Vedette",
+        subtitle: "Découvrez nos dernières contributions open-source et nos projets premium",
+        empty: "Projets à venir",
+        visit: "Visiter le site",
+        screenshot: "Capture d'écran",
+        open_source: "Open Source",
+        commercial: "Commercial",
+        view_project: "Voir le projet",
+        buy_now: "Acheter",
+    },
+    about: {
+        title: "À propos de Dreamania Code",
+        mission_title: "Notre Mission",
+        mission_desc: "Combler le fossé entre les idées innovantes et les solutions numériques puissantes grâce à une qualité de code exceptionnelle.",
+        stats: {
+            projects: "Projets Terminés",
+            clients: "Satisfaction Client",
+            support: "Support Disponible",
+        },
+    },
+    tech_stack: {
+        title: "Technologies Maîtrisées",
+        subtitle: "Nous utilisons les derniers outils pour créer des solutions évolutives.",
+    },
+    process: {
+        title: "Notre Processus",
+        subtitle: "Un flux de travail éprouvé pour livrer l'excellence.",
+        steps: {
+            discovery: { title: "Découverte", desc: "Comprendre vos objectifs et besoins." },
+            strategy: { title: "Stratégie", desc: "Planification de l'architecture et du design." },
+            development: { title: "Développement", desc: "Écriture de code propre et performant." },
+            launch: { title: "Lancement", desc: "Déploiement de votre produit au monde." },
+        },
+    },
+    testimonials: {
+        title: "Témoignages Clients",
+        subtitle: "Ce que nos clients à Marrakech et ailleurs disent de nous.",
+    },
+    contact: {
+        title: "Contactez-nous",
+        subtitle: "Vous avez un projet en tête ? Nous serions ravis d'échanger avec vous.",
+        email: "Envoyez-nous un email",
+        call: "Appel / WhatsApp",
+        chat_whatsapp: "Discuter sur WhatsApp",
+        location: "Emplacement",
+        location_desc: "Marrakech, Maroc",
+        form: {
+            title: "Envoyez-nous un message",
+            desc: "Nous vous répondrons dans les 24 heures.",
+            name: "Nom complet",
+            name_placeholder: "ex. John Doe",
+            email: "Adresse e-mail",
+            email_placeholder: "john@exemple.com",
+            subject: "Sujet / Intérêt du service",
+            subject_placeholder: "ex. Demande de développement Web",
+            message: "Message",
+            message_placeholder: "Parlez-nous de votre projet...",
+            send: "Envoyer le message",
+        },
+    },
+    footer: {
+        rights: "Tous droits réservés.",
+        privacy: "Politique de Confidentialité",
+        terms: "Conditions d'Utilisation",
+    },
+};

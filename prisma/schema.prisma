@@ -6,9 +6,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  // Use the DATABASE_URL environment variable for connection
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 // Auth.js models
@@ -18,12 +17,12 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
+  refresh_token     String?
+  access_token      String?
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String? @db.Text
+  id_token          String?
   session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -62,18 +61,35 @@ model VerificationToken {
 
 // Application models
 model Project {
-  id          String    @id @default(cuid())
-  title       String
-  description String    @db.Text
-  galleryUrls String[]  // Array of URLs for project photos
-  paymentLink String?   // Link for purchasing/payment
-  tags        String[]
-  price       Float     @default(0)
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  description_fr String   @default("")
+  description_ar String   @default("")
+  
+  // Images
+  image          String?  // Main thumbnail
+  galleryUrls    String   // Stored as JSON string or comma-separated
+
+  tags           String   // Stored as JSON string or comma-separated
+  price          Float    @default(0)
+  link           String
   
   // Link to the user who created/owns the project
-  userId      String
-  user        User      @relation(fields: [userId], references: [id])
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
 
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  content   String
+  
+  status    String   @default("UNREAD") // UNREAD, READ, ARCHIVED
+  createdAt DateTime @default(now())
 }
