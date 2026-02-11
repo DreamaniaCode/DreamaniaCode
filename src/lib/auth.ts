@@ -75,7 +75,7 @@ export const authOptions: AuthOptions = {
       }
     },
   ],
-  secret: process.env.NEXTAUTH_SECRET || "dummy-secret",
+  secret: process.env.NEXTAUTH_SECRET || "temporary-secret-for-debugging-123",
   session: {
     strategy: "jwt",
   },
@@ -99,4 +99,13 @@ export const authOptions: AuthOptions = {
       return token;
     },
   },
+},
+  debug: true, // Enable debug messages for development
 };
+
+console.log("NextAuth Config:", {
+  hasGithubId: !!process.env.GITHUB_ID,
+  hasGithubSecret: !!process.env.GITHUB_SECRET,
+  hasNextAuthSecret: !!process.env.NEXTAUTH_SECRET,
+  nodeEnv: process.env.NODE_ENV,
+});
