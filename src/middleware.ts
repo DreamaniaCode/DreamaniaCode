@@ -2,8 +2,13 @@ import { withAuth } from "next-auth/middleware";
 
 export default withAuth({
     callbacks: {
-        authorized: ({ token }) => {
-            console.log("Middleware authorized callback:", { hasToken: !!token, token });
+        authorized: ({ token, req }) => {
+            console.log("Middleware authorized callback:", {
+                hasToken: !!token,
+                token,
+                cookies: req.cookies.getAll().map(c => c.name),
+                url: req.url
+            });
             return !!token;
         },
     },

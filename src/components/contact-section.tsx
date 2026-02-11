@@ -36,23 +36,20 @@ export function ContactSection() {
             data.append("email", formData.email);
             data.append("message", formData.message);
 
-            await submitMessage(null, data);
-
-            // 2. Open WhatsApp
-            const text = `Name: ${formData.name}%0AEmail: ${formData.email}%0A%0A${formData.message}`;
-            const whatsappUrl = `https://wa.me/212707031614?text=${text}`;
-            window.open(whatsappUrl, '_blank');
+            const result = await submitMessage(null, data);
 
             toast.dismiss(loadId);
-            toast.success(t("contact.form.success") || "Message sent! Opening WhatsApp...");
-            setFormData({ name: "", email: "", message: "" });
+
+            if (result.success) {
+                toast.success(t("contact.form.success") || "Message sent successfully!");
+                setFormData({ name: "", email: "", message: "" });
+            } else {
+                toast.error(result.message || "Failed to send message.");
+            }
         } catch (error) {
             toast.dismiss(loadId);
-            toast.error("Failed to save message, but opening WhatsApp...");
-            // Fallback to WhatsApp even if DB fails
-            const text = `Name: ${formData.name}%0AEmail: ${formData.email}%0A%0A${formData.message}`;
-            const whatsappUrl = `https://wa.me/212707031614?text=${text}`;
-            window.open(whatsappUrl, '_blank');
+            toast.error("An unexpected error occurred.");
+            console.error(error);
         }
     };
 
