@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/check-build.mjs",
+  "installCommand": "echo \"Static site: no dependencies\"",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true
+}

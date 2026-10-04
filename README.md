@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dreamania Code
 
-## Getting Started
+Professional multilingual showcase website for Dreamania Code, by Khalid Wahbi.
 
-First, run the development server:
+## Languages
+- French: `/`
+- English: `/en/`
+- Arabic (RTL): `/ar/`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The language selector preserves the current section. Form fields, accessibility labels, service choices and WhatsApp messages are localized. French option values remain stable across languages to support application-specific form preselection.
+
+## Features
+- Responsive navigation and a skippable brand entrance
+- Animated application previews, with reduced-motion support
+- SyndiKi and SyndiKi Pro product presentations
+- Filterable portfolio and 19 service choices
+- WhatsApp contact handoff (the visitor reviews and sends the message)
+
+## Local preview
+Run `python3 -m http.server 8000 --directory dist`, then open http://localhost:8000.
+
+## Translation source
+The French source is `dist/index.html`. Translation catalogs are in `translations/`.
+To regenerate all pages, install Python's `lxml` package and run:
+
+```sh
+python3 scripts/build-translations.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Shared behavior lives in `dist/script.js`; shared styles are in `dist/style.css`.
+The generator also builds the runtime translation dictionary in `dist/i18n.js`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Hosting
+Deploy the contents of `dist/` with a static host. Vercel configuration is included; no Node build step is required.
+This GitHub repository targets https://dreamaniacode.vercel.app. Vercel is explicitly configured for a static site, overriding the previous Next.js setup. Existing Git history is preserved.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+```sh
+node --check dist/script.js
+node --check dist/i18n.js
+python3 scripts/validate-site.py
+```
