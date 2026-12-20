@@ -1,9 +1,17 @@
-import {existsSync,readFileSync} from 'node:fs';
-for (const path of ['dist/index.html','dist/en/index.html','dist/ar/index.html','dist/style.css','dist/script.js','dist/i18n.js']) {
- if (!existsSync(path)) throw new Error(`Missing deployment asset: ${path}`);
+import './build.mjs'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const pages=readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('index.html'))
+assert.equal(pages.length,48)
+for(const path of pages){
+ const html=readFileSync('dist/'+path,'utf8')
+ const lang=path.split(/[\\/]/)[0]
+ assert(html.includes('lang="'+(['ar','fr'].includes(lang)?lang:'en')+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"'),path)
+ assert.equal(html.match(/hreflang=/g)?.length,4)
+ assert(!html.includes('undefined')&&!html.includes('contact@dreamaniacode.com'),path)
+ if(html.includes('<form '))assert.equal(html.match(/<option value="[0-9]+"/g)?.length,19)
+ for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"?]*)/g)){
+   assert(existsSync('dist'+url+(url.endsWith('/')?'index.html':'')),url)
+ }
 }
-for (const [path,lang] of [['dist/index.html','fr'],['dist/en/index.html','en'],['dist/ar/index.html','ar']]) {
- const source=readFileSync(path,'utf8');
- if (!source.includes(`lang="${lang}"`) || !source.includes('WApp Manager Pro')) throw new Error(`Invalid page: ${path}`);
-}
-console.log('Static deployment ready: French, English, Arabic and WApp Manager Pro.');
+console.log(pages.length+' pages checked')

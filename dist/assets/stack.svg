@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 500" fill="none">
+<defs>
+<linearGradient id="g"><stop stop-color="#00f6ff"/><stop offset="1" stop-color="#1354ff"/></linearGradient>
+<linearGradient id="glass" x2=".9" y2=".6"><stop stop-color="#00cafa" stop-opacity=".48"/><stop offset=".48" stop-color="#073467" stop-opacity=".85"/><stop offset="1" stop-color="#114dff" stop-opacity=".52"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#03eaff"/><stop offset=".1" stop-color="#075979"/><stop offset=".46" stop-color="#139dbc"/><stop offset=".5" stop-color="#65faff"/><stop offset=".55" stop-color="#136eff"/><stop offset=".92" stop-color="#082372"/><stop offset="1" stop-color="#488fff"/></linearGradient>
+<pattern id="grid" width="72" height="40" patternUnits="userSpaceOnUse"><path d="M0 20L36 0 72 20 36 40Z" stroke="#3484dc" stroke-opacity=".25" stroke-width=".8"/></pattern>
+<filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+<path id="tile" d="M132 153Q116 143 132 133L289 45Q310 33 331 45L488 133Q504 143 488 153L331 241Q310 253 289 241Z"/>
+<g id="layer"><path d="M124 143V158Q124 164 132 168L289 256Q310 268 331 256L488 168Q496 164 496 158V143L310 235Z" fill="url(#edge)" stroke="url(#g)"/><use href="#tile" fill="url(#glass)" stroke="url(#g)" stroke-width="2"/><use href="#tile" transform="translate(31 14) scale(.9)" stroke="#6afaff" opacity=".35"/></g>
+<g id="node"><circle r="12" fill="#00edff" filter="url(#blur)"/><circle r="4" fill="#cfffff" stroke="#00eaff" stroke-width="2"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0H620V500H0Z"/>
+<g stroke="url(#g)" stroke-width="1.6"><path d="M0 120L170 215M25 382L214 277M600 80L402 190M614 390L405 274M84 430L190 371H250L320 331M540 438L398 358H351"/><path stroke-dasharray="3 6" d="M124 143V310M496 143V310M310 230V420M56 310L195 232M460 230L590 302"/></g>
+<use href="#node" x="72" y="160"/><use href="#node" x="552" y="107"/><use href="#node" x="82" y="350"/><use href="#node" x="534" y="345"/>
+<use href="#layer" y="160"/><use href="#tile" y="133" stroke="#117aff" stroke-width="10" filter="url(#blur)"/>
+<use href="#layer" y="80"/><use href="#tile" y="55" stroke="#00dfff" stroke-width="10" filter="url(#blur)"/>
+<use href="#layer"/><use href="#tile" stroke="#83faff" stroke-width="1.4"/>
+<g transform="matrix(1 .55 -1 .55 310 143)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path id="code" d="M-47 -28L-77 0 -47 28M47 -28L77 0 47 28M13 -43L-13 43" stroke="#e5ffff"/><use href="#code" filter="url(#blur)" stroke-width="20"/></g>
+<use href="#node" x="310" y="261"/><use href="#node" x="310" y="341"/>
+</svg>

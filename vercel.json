@@ -1,8 +1,19 @@
 {
   "framework": null,
-  "buildCommand": "node scripts/check-build.mjs",
-  "installCommand": "echo \"Static site: no dependencies\"",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path+",
+      "destination": "/:path+",
+      "permanent": true
+    }
+  ]
 }

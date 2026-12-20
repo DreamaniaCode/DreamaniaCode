@@ -1,10 +1,3 @@
-# Project development rules
-
-This repository now contains the static, trilingual Dreamania Code website, replacing the previous Next.js application at the owner’s request.
-
-- Keep French, English and Arabic content aligned. Arabic uses RTL.
-- Edit French source in dist/index.html and translation catalogs in translations/.
-- Regenerate pages with python3 scripts/build-translations.py.
-- Preserve keyboard accessibility, reduced-motion support and WhatsApp form preselection.
-- Run node --check dist/script.js and python3 scripts/validate-site.py before release.
-- Vercel publishes dist/; no server or database is needed.
+Edit scripts/build.mjs and translations/*.json, not the generated HTML.
+Keep EN, FR and RTL Arabic aligned. Preserve keyboard and reduced-motion support.
+Run npm run build and node scripts/test-quote.cjs before deployment. Never commit API credentials.

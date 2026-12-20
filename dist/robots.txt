@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dreamania-code.vercel.app/sitemap.xml

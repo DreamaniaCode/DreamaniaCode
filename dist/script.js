@@ -1,6 +1,69 @@
-const menu=document.querySelector('#menu');const nav=document.querySelector('#navigation');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent=dcText("Menu")}menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.textContent=open?dcText("Fermer"):dcText("Menu")});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});let count=0;document.querySelectorAll('[data-category]').forEach(p=>{p.hidden=button.dataset.filter!=='all'&&p.dataset.category!==button.dataset.filter;if(!p.hidden)count++});document.querySelector('#project-status').textContent=count+dcText(" projets affichés")}));document.querySelector('#brief-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const data=new FormData(form);const locale=document.documentElement.lang;const person=String(data.get('name')).trim();const need=form.querySelector('select').selectedOptions[0].textContent;const body=String(data.get('message')).trim();const message=locale==='ar'?`مرحبا خالد، أنا ${person}.\nاحتياجي: ${need}.\n\n${body}\n\nرسالة من موقع Dreamania Code.`:locale==='en'?`Hello Khalid, I am ${person}.\nMy needs: ${need}.\n\n${body}\n\nMessage from the Dreamania Code website.`:`Bonjour Khalid, je suis ${person}.\nMon besoin : ${need}.\n\n${body}\n\nMessage depuis le site Dreamania Code.`;window.open('https://wa.me/212707031614?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')});document.querySelector('#year').textContent=new Date().getFullYear();
-const service=document.querySelector('#service');const serviceHelp=document.querySelector('#service-help');function updateServiceHelp(){const v=service.value;serviceHelp.textContent=v.includes('SyndiKi Pro')?dcText("Décrivez votre activité de gestion immobilière et les outils que vous utilisez."):v.includes('SyndiKi')?dcText("Présentez votre copropriété et les besoins de votre résidence."):v.includes('ERP')?dcText("Précisez les stocks, produits et opérations que vous souhaitez gérer."):v.includes('IA')||v.includes('Automatisation')?dcText("Décrivez les tâches à simplifier et les outils à connecter."):v?dcText("Expliquez vos objectifs et les fonctionnalités souhaitées."):dcText("Choisissez un service ou une application pour préciser votre demande.")}service.addEventListener('change',updateServiceHelp);document.querySelectorAll('[data-need]').forEach(b=>b.addEventListener('click',()=>{service.value=b.dataset.need;updateServiceHelp();document.querySelector('#contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});service.focus({preventScroll:true})}));
-const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let userPaused=false;let hovered=false;let deckFocused=false;let currentSlide=0;let visible=true;let lastSwitch=performance.now();const slideButtons=[...document.querySelectorAll('[data-slide]')];const slides=[...document.querySelectorAll('.deck-slide')];const stage=document.querySelector('.product-stage');const pauseButton=document.querySelector('#motion-toggle');const canvas=document.querySelector('#code-network');const ctx=canvas.getContext('2d');let stageWidth=0,stageHeight=0;let animationId=0;function isPaused(){return userPaused||motionPreference.matches}function showSlide(index){currentSlide=index;slides.forEach((s,i)=>{s.hidden=i!==index;s.classList.toggle('is-current',i===index)});slideButtons.forEach((b,i)=>{b.classList.toggle('selected',i===index);b.setAttribute('aria-pressed',String(i===index))});lastSwitch=performance.now()}slideButtons.forEach(b=>b.addEventListener('click',()=>showSlide(Number(b.dataset.slide))));function refreshPause(){pauseButton.setAttribute('aria-pressed',String(isPaused()));pauseButton.textContent=motionPreference.matches?dcText("Animation réduite"):userPaused?dcText("Reprendre"):dcText("Mettre en pause");pauseButton.disabled=motionPreference.matches}pauseButton.addEventListener('click',()=>{userPaused=!userPaused;lastSwitch=performance.now();refreshPause()});motionPreference.addEventListener('change',refreshPause);stage.addEventListener('mouseenter',()=>hovered=true);stage.addEventListener('mouseleave',()=>{hovered=false;lastSwitch=performance.now()});stage.addEventListener('focusin',()=>deckFocused=true);stage.addEventListener('focusout',()=>{deckFocused=stage.contains(document.activeElement);lastSwitch=performance.now()});function resizeNetwork(){const r=stage.getBoundingClientRect();stageWidth=r.width;stageHeight=r.height;const d=Math.min(devicePixelRatio||1,2);canvas.width=stageWidth*d;canvas.height=stageHeight*d;ctx?.setTransform(d,0,0,d,0,0)}new ResizeObserver(resizeNetwork).observe(stage);const points=Array.from({length:30},(_,i)=>({x:((i*37)%101)/101,y:((i*59)%103)/103,phase:i*1.8}));let frozenTime=0;let lastTime=0;function frame(time){animationId=0;if(document.hidden||!visible)return;const dt=Math.min(time-lastTime,50);lastTime=time;if(!isPaused())frozenTime+=dt;const t=frozenTime*.00022;if(ctx){ctx.clearRect(0,0,stageWidth,stageHeight);const positions=points.map(p=>({x:(p.x+Math.sin(t+p.phase)*.035)*stageWidth,y:(p.y+Math.cos(t*.7+p.phase)*.04)*stageHeight}));positions.forEach((p,i)=>{positions.slice(i+1).forEach(q=>{const distance=Math.hypot(p.x-q.x,p.y-q.y);if(distance<110){ctx.strokeStyle='rgba(42,215,237,'+((1-distance/110)*.23)+')';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}});ctx.fillStyle='#4edceb';ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill()})}if(!isPaused()&&!hovered&&!deckFocused&&time-lastSwitch>4800)showSlide((currentSlide+1)%slides.length);animationId=requestAnimationFrame(frame)}function startFrame(){if(!animationId&&!document.hidden&&visible){lastTime=performance.now();lastSwitch=lastTime;animationId=requestAnimationFrame(frame)}}document.addEventListener('visibilitychange',startFrame);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)startFrame()}).observe(stage);refreshPause();startFrame();
-const intro=document.querySelector('#site-intro');const skipIntro=document.querySelector('#intro-skip');let introTimer;function finishIntro(){intro.classList.add('dismissed');skipIntro.classList.add('dismissed');if(document.activeElement===skipIntro)document.querySelector('.site-header .brand').focus()}function runIntro(){clearTimeout(introTimer);intro.classList.remove('dismissed');skipIntro.classList.remove('dismissed');intro.style.animation='none';intro.querySelectorAll('*').forEach(n=>n.style.animation='none');skipIntro.style.animation='none';void intro.offsetWidth;intro.style.animation='';intro.querySelectorAll('*').forEach(n=>n.style.animation='');skipIntro.style.animation='';introTimer=setTimeout(finishIntro,2600)}skipIntro.addEventListener('click',finishIntro);document.querySelector('#replay-intro').addEventListener('click',runIntro);document.addEventListener('keydown',e=>{if(e.key==='Escape')finishIntro();if(e.key==='Tab'&&!intro.classList.contains('dismissed'))finishIntro()});introTimer=setTimeout(finishIntro,2600);const sectionLinks=[...document.querySelectorAll('#navigation a[href^="#"]')];new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;sectionLinks.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})})},{rootMargin:'-15% 0px -55% 0px',threshold:0}).observe(document.querySelector('#applications'));const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)sectionLinks.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})})},{rootMargin:'-15% 0px -55% 0px',threshold:0});['expertises','realisations','approche','contact'].forEach(id=>sectionObserver.observe(document.getElementById(id)));document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))closeMenu()});menu.addEventListener('click',()=>menu.setAttribute('aria-label',menu.getAttribute('aria-expanded')==='true'?dcText("Fermer le menu"):dcText("Ouvrir le menu")));
-
- document.querySelectorAll('.language-switch a').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash}));
+const menu = document.querySelector('#menu')
+const nav = document.querySelector('#nav')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open))
+  nav.classList.toggle('open', open)
+}
+menu.onclick = () => toggle(!nav.classList.contains('open'))
+const language = document.querySelector('header details')
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    if(nav.classList.contains('open')) menu.focus()
+    toggle(false)
+    language.open = false
+  }
+})
+document.addEventListener('click', e => {
+  if(!language.contains(e.target)) language.open = false
+  if(!nav.contains(e.target) && !menu.contains(e.target)) toggle(false)
+})
+const filters = document.querySelectorAll('[data-filter]')
+function filterCards(){
+  const id = ['0','1','2'].includes(location.hash.slice(1)) ? location.hash.slice(1) : '-1'
+  filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===id)))
+  document.querySelectorAll('[data-group]').forEach(card=>card.hidden=id!=='-1' && card.dataset.group!==id)
+}
+if(filters.length){
+  filters.forEach(btn=>btn.onclick=()=>{location.hash=btn.dataset.filter})
+  window.addEventListener('hashchange',filterCards)
+  filterCards()
+}
+const form = document.querySelector('form')
+if(form){
+  const params = new URLSearchParams(location.search)
+  for(const select of form.querySelectorAll('select')){
+    if(params.has(select.name)) select.value=params.get(select.name)
+    if(select.selectedIndex<0) select.selectedIndex=0
+  }
+  document.querySelectorAll('header details a').forEach(a=>a.search=location.search)
+  form.onsubmit = async e=>{
+    e.preventDefault()
+    const button=form.querySelector('button'),status=form.querySelector('output')
+    if(button.disabled) return
+    if(form.dataset.mode==='draft'){
+      const subject='Dreamania Code — '+form.elements.service.selectedOptions[0].text
+      const body=Array.from(form.querySelectorAll('label')).map(label=>{
+        const field=label.querySelector('input,select,textarea')
+        if(!field.value.trim()) return ''
+        const value=field.selectedOptions?field.selectedOptions[0].text:field.value
+        return label.firstChild.textContent.replace(' *','')+': '+value
+      }).filter(Boolean).join('\n')
+      const draft=document.querySelector('#draft')
+      draft.value=body
+      draft.hidden=false
+      status.textContent=form.dataset.draft
+      location.href='mailto:'+form.dataset.recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+      return
+    }
+    button.disabled=true
+    status.textContent='…'
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(15000)})
+      if(!res.ok || !(await res.json()).ok) throw Error()
+      form.reset()
+      status.textContent=form.dataset.success
+    }catch{
+      status.textContent=form.dataset.error
+    }finally{button.disabled=false}
+  }
+}
