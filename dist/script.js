@@ -36,11 +36,12 @@ if(form){
     if(select.selectedIndex<0) select.selectedIndex=0
   }
   document.querySelectorAll('header details a').forEach(a=>a.search=location.search)
+  const fallback=document.querySelector('#retry-draft')
   form.onsubmit = async e=>{
     e.preventDefault()
     const button=form.querySelector('button'),status=form.querySelector('output')
     if(button.disabled) return
-    if(form.dataset.mode==='draft'){
+    if(form.dataset.mode==='draft'||e.submitter===fallback){
       const subject='Dreamania Code — '+form.elements.service.selectedOptions[0].text
       const body=Array.from(form.querySelectorAll('label')).map(label=>{
         const field=label.querySelector('input,select,textarea')
@@ -55,14 +56,17 @@ if(form){
       location.href='mailto:'+form.dataset.recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
       return
     }
+    fallback.hidden=true
+    document.querySelector('#draft').hidden=true
     button.disabled=true
     status.textContent='…'
     try{
-      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(15000)})
+      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(22000)})
       if(!res.ok || !(await res.json()).ok) throw Error()
       form.reset()
       status.textContent=form.dataset.success
     }catch{
+      fallback.hidden=false
       status.textContent=form.dataset.error
     }finally{button.disabled=false}
   }

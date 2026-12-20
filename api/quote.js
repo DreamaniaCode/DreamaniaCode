@@ -10,8 +10,7 @@ module.exports = async (req,res) => {
   if(fields.some(k=>typeof (body[k]??'')!=='string'||(body[k]?.length||0)>(k==='message'?4000:160))) return fail(400)
   const [name,email,service,message,budget,deadline,project,lang]=fields.map(k=>(body[k]||'').trim())
   if(!name||!message||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||! /^(17[789]|180|18[2-7]|189|190|19[2-579]|198|250)$/.test(service)) return fail(400)
-  const {RESEND_API_KEY,QUOTE_FROM}=process.env
-  if(!RESEND_API_KEY || !QUOTE_FROM) return fail(503)
+  if(!['verify','1'].includes(process.env.FORMSUBMIT_ENABLED)) return fail(503)
   const ip=req.headers['x-vercel-forwarded-for']||req.socket?.remoteAddress||'unknown'
   const now=Date.now()
   for(const [key,entry] of recent) if(now>=entry.until) recent.delete(key)
@@ -19,13 +18,17 @@ module.exports = async (req,res) => {
   if(++entry.count>5) return fail(429)
   recent.set(ip,entry)
   try{
-    const result=await fetch('https://api.resend.com/emails',{
-      method:'POST',signal:AbortSignal.timeout(10000),
-      headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({from:QUOTE_FROM,to:[labels[169]],reply_to:email,subject:'Dreamania Code | '+labels[service],
-        text:[name,email,labels[service],'Project: '+project,'Budget: '+budget,'Deadline: '+deadline,'Language: '+lang,'',message].join('\n')})
+    const origin='https://dreamania-code.vercel.app'
+    const page=origin+(['fr','ar'].includes(lang)?'/'+lang:'')+'/contact/'
+    const result=await fetch('https://formsubmit.co/ajax/'+labels[169],{
+      method:'POST',signal:AbortSignal.timeout(18000),
+      headers:{Accept:'application/json','Content-Type':'application/json',Origin:origin,Referer:page},
+      body:JSON.stringify({name,email,message,service:labels[service],project,budget,deadline,lang,
+        _subject:'Dreamania Code | '+labels[service],_url:page})
     })
-    if(!result.ok || !(await result.json()).id) return fail(502)
+    if(!result.ok) return fail(502)
+    const reply=await result.json()
+    if(![true,'true'].includes(reply.success)||/activat|confirm your/i.test(reply.message||'')) return fail(502)
     return res.status(200).json({ok:true})
   } catch {return fail(502)}
 }

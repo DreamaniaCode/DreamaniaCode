@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 const origin=(process.env.SITE_URL||'https://dreamania-code.vercel.app').replace(/\/$/,'')
-const delivery=Boolean(process.env.RESEND_API_KEY && process.env.QUOTE_FROM)
+const delivery=process.env.FORMSUBMIT_ENABLED==='1'
 const booking=process.env.BOOKING_URL
 if(booking && !/^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(booking)) throw Error('Invalid BOOKING_URL')
 const langs=['en','fr','ar'], root=l=>l==='en'?'/':'/'+l+'/'
@@ -87,8 +87,8 @@ ${field('name',t[172],'text',true)}${field('email','Email','email',true)}
 ${field('budget',tr('Budget','Budget','الميزانية'))}${field('deadline',tr('Target date','Délai souhaité','الموعد المطلوب'))}
 <label class="wide">${t[201]} *<textarea name="message" maxlength="4000" required rows="5"></textarea></label>
 <input type="hidden" name="lang" value="${l}"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
-<small class="wide">${delivery?'':tr('Complete the last step in your email app. ','Confirmez l’envoi dans votre messagerie. ','أكّد الإرسال في تطبيق بريدك. ')}${tr('We use these details to reply to your request.','Ces informations servent à répondre à votre demande.','نستخدم هذه البيانات للرد على طلبك.')}</small>
-<button class="btn">${delivery?tr('Send request','Envoyer','إرسال'):tr('Open email draft','Préparer l’e-mail','تحضير البريد')} ${arrow}</button><output class="wide" role="status"></output><textarea readonly hidden class="wide" rows="8" aria-label="${quote}" id="draft"></textarea></form>
+<small class="wide">${delivery?'':tr('Complete the last step in your email app. ','Confirmez l’envoi dans votre messagerie. ','أكّد الإرسال في تطبيق بريدك. ')}${tr('We use these details to reply to your request.','Ces informations servent à répondre à votre demande.','نستخدم هذه البيانات للرد على طلبك.')}${delivery?tr(' FormSubmit processes this request.',' FormSubmit traite cette demande.',' تتم معالجة الطلب بواسطة FormSubmit.'):''}</small>
+<button class="btn">${delivery?tr('Send request','Envoyer','إرسال'):tr('Open email draft','Préparer l’e-mail','تحضير البريد')} ${arrow}</button><button hidden type="submit" class="btn ghost" id="retry-draft">${tr('Open email draft','Préparer un e-mail','تحضير البريد')}</button><output class="wide" role="status"></output><textarea readonly hidden class="wide" rows="8" aria-label="${quote}" id="draft"></textarea></form>
 <aside><h2>${nav.contact}</h2><a href="mailto:${email}">${email}</a><a href="https://wa.me/212707031614">WhatsApp · <bdi>${t[170]}</bdi></a>
 <h3>${book}</h3><p>${tr('Free 30-minute Google Meet consultation. Daily, 10:00–20:00 Morocco time.','Consultation gratuite de 30 min sur Google Meet. Tous les jours de 10 h à 20 h, heure du Maroc.','استشارة مجانية لمدة 30 دقيقة عبر Google Meet يوميًا من 10 صباحًا إلى 8 مساءً بتوقيت المغرب.')}</p>
 <a class="btn ghost" href="${booking||'mailto:'+email+'?subject='+encodeURIComponent(book)}">${booking?book:tr('Request a time by email','Proposer un horaire par e-mail','اقترح موعدًا بالبريد')} ${arrow}</a></aside></div>
