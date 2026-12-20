@@ -10,6 +10,7 @@ for(const [n,l] of langs.entries()){
 const t=JSON.parse(readFileSync('translations/'+l+'.json','utf8'))
 const tr=(...a)=>a[n], base=root(l), email=t[169]
 const nav={'':tr('Home','Accueil','الرئيسية'),services:tr('Services','Services','الخدمات'),portfolio:tr('Work','Réalisations','الأعمال'),about:tr('About','À propos','من نحن'),contact:tr('Contact','Contact','اتصل بنا')}
+const gmail='https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to='+encodeURIComponent(email)
 const quote=tr('Request a quote','Demander un devis','اطلب عرض سعر')
 const arrow='<span aria-hidden="true" class="arrow">↗</span>'
 const link=(path,title,cls='')=>`<a class="${cls}" href="${base}${path}${path?'/':''}">${title}</a>`
@@ -58,7 +59,7 @@ const html=`<!doctype html><html lang="${l}" dir="${l==='ar'?'rtl':'ltr'}"><head
 <div class="tools"><details><summary>◎ ${l.toUpperCase()} ⌄</summary><div>${langs.map((x,i)=>`<a lang="${x}" href="${root(x)+route}">${['English','Français','العربية'][i]}</a>`).join('')}</div></details>${cta()}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t[13]}">☰</button></div></div></header>
 <main class="wrap" id="main">${content}
 ${path==='contact'?'':`<section class="row end"><h2>${t[167]}</h2>${cta()}</section>`}</main>
-<footer><div class="wrap row">${logo}<a href="mailto:${email}">${email}</a><a href="https://wa.me/212707031614">WhatsApp</a><a href="${git}">GitHub</a><small>© 2026 Dreamania Code</small></div></footer></body></html>`
+<footer><div class="wrap row">${logo}<a href="${gmail}" target="_blank" rel="noopener noreferrer">${email}</a><a href="https://wa.me/212707031614">WhatsApp</a><a href="${git}">GitHub</a><small>© 2026 Dreamania Code</small></div></footer></body></html>`
 let dir='dist'+base+route
 mkdirSync(dir,{recursive:true});writeFileSync(dir+'index.html',html)
 }
@@ -80,18 +81,18 @@ const facts=`<div class="facts"><div><small>${nav.services}</small><strong>${t[i
 }
 const field=(name,title,type='text',required=false)=>`<label>${title}${required?' *':''}<input name="${name}" type="${type}" maxlength="160" ${required?'required':''}></label>`
 const book=tr('Book a meeting','Réserver un rendez-vous','احجز موعدًا')
-page('contact',nav.contact,heading(quote)+`<div class="contact"><form data-recipient="${email}" data-mode="${delivery?'api':'draft'}" data-draft="${tr('Send the draft in your email app. If it did not open, copy the details below and email them to us.','Envoyez le brouillon dans votre messagerie. Si elle ne s’ouvre pas, copiez le texte ci-dessous et envoyez-le par e-mail.','أرسل المسودة من تطبيق البريد. إذا لم يفتح، انسخ النص أدناه وأرسله إلينا.')}" method="post" action="/api/quote/" data-success="${tr('Request sent. Thank you!','Demande envoyée. Merci !','تم إرسال طلبك. شكرًا لك!')}" data-error="${tr('Delivery failed. Try again or email us directly.','Échec de l’envoi. Réessaie ou écris-nous directement.','تعذر الإرسال. حاول مرة أخرى أو راسلنا بالبريد الإلكتروني.')}">
+page('contact',nav.contact,heading(quote)+`<div class="contact"><form data-recipient="${email}" data-mode="${delivery?'api':'draft'}" data-draft="${tr('Click Send in Gmail to finish. If Gmail did not open, copy the details below and email them to us.','Cliquez sur Envoyer dans Gmail pour terminer. Si Gmail ne s’ouvre pas, copiez le texte ci-dessous et envoyez-le par e-mail.','اضغط على إرسال في Gmail لإتمام الطلب. إذا لم يفتح، انسخ النص أدناه وأرسله إلينا.')}" method="post" action="/api/quote/" data-success="${tr('Request sent. Thank you!','Demande envoyée. Merci !','تم إرسال طلبك. شكرًا لك!')}" data-error="${tr('Delivery failed. Try again or email us directly.','Échec de l’envoi. Réessaie ou écris-nous directement.','تعذر الإرسال. حاول مرة أخرى أو راسلنا بالبريد الإلكتروني.')}">
 ${field('name',t[172],'text',true)}${field('email','Email','email',true)}
 <label>${t[174]} *<select required name="service"><option value="">${t[175]}</option>${services.map((ids,i)=>`<optgroup label="${groups[i]}">${ids.map(j=>`<option value="${j}">${t[j]}</option>`).join('')}</optgroup>`).join('')}<option value="199">${t[199]}</option></select></label>
 <label>${tr('Reference project','Projet de référence','المشروع المرجعي')}<select name="project"><option value="">—</option>${projects.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('')}</select></label>
 ${field('budget',tr('Budget','Budget','الميزانية'))}${field('deadline',tr('Target date','Délai souhaité','الموعد المطلوب'))}
 <label class="wide">${t[201]} *<textarea name="message" maxlength="4000" required rows="5"></textarea></label>
 <input type="hidden" name="lang" value="${l}"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
-<small class="wide">${delivery?'':tr('Complete the last step in your email app. ','Confirmez l’envoi dans votre messagerie. ','أكّد الإرسال في تطبيق بريدك. ')}${tr('We use these details to reply to your request.','Ces informations servent à répondre à votre demande.','نستخدم هذه البيانات للرد على طلبك.')}${delivery?tr(' FormSubmit processes this request.',' FormSubmit traite cette demande.',' تتم معالجة الطلب بواسطة FormSubmit.'):''}</small>
-<button class="btn">${delivery?tr('Send request','Envoyer','إرسال'):tr('Open email draft','Préparer l’e-mail','تحضير البريد')} ${arrow}</button><button hidden type="submit" class="btn ghost" id="retry-draft">${tr('Open email draft','Préparer un e-mail','تحضير البريد')}</button><output class="wide" role="status"></output><textarea readonly hidden class="wide" rows="8" aria-label="${quote}" id="draft"></textarea></form>
-<aside><h2>${nav.contact}</h2><a href="mailto:${email}">${email}</a><a href="https://wa.me/212707031614">WhatsApp · <bdi>${t[170]}</bdi></a>
+<small class="wide">${delivery?'':tr('Review and send your request in Gmail. ','Vérifiez et envoyez votre demande dans Gmail. ','راجع طلبك وأرسله في Gmail. ')}${tr('We use these details to reply to your request.','Ces informations servent à répondre à votre demande.','نستخدم هذه البيانات للرد على طلبك.')}${delivery?tr(' FormSubmit processes this request.',' FormSubmit traite cette demande.',' تتم معالجة الطلب بواسطة FormSubmit.'):''}</small>
+<button class="btn">${delivery?tr('Send request','Envoyer','إرسال'):tr('Open Gmail','Ouvrir Gmail','فتح Gmail')} ${arrow}</button><button hidden type="submit" class="btn ghost" id="retry-draft">${tr('Open Gmail','Ouvrir Gmail','فتح Gmail')}</button><output class="wide" role="status"></output><textarea readonly hidden class="wide" rows="8" aria-label="${quote}" id="draft"></textarea></form>
+<aside><h2>${nav.contact}</h2><a href="${gmail}" target="_blank" rel="noopener noreferrer">${email}</a><a href="https://wa.me/212707031614">WhatsApp · <bdi>${t[170]}</bdi></a>
 <h3>${book}</h3><p>${tr('Free 30-minute Google Meet consultation. Daily, 10:00–20:00 Morocco time.','Consultation gratuite de 30 min sur Google Meet. Tous les jours de 10 h à 20 h, heure du Maroc.','استشارة مجانية لمدة 30 دقيقة عبر Google Meet يوميًا من 10 صباحًا إلى 8 مساءً بتوقيت المغرب.')}</p>
-<a class="btn ghost" href="${booking||'mailto:'+email+'?subject='+encodeURIComponent(book)}">${booking?book:tr('Request a time by email','Proposer un horaire par e-mail','اقترح موعدًا بالبريد')} ${arrow}</a></aside></div>
+<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="${booking||gmail+'&amp;su='+encodeURIComponent(book)}">${booking?book:tr('Request a time via Gmail','Proposer un horaire via Gmail','اقترح موعدًا عبر Gmail')} ${arrow}</a></aside></div>
 <section><h2>FAQ</h2>${[208,210,212,214].map(j=>`<details><summary>${t[j]}</summary><p>${t[j+1]}</p></details>`).join('')}</section>`,t[168])
 }
 writeFileSync('dist/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')

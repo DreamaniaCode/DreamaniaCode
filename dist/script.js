@@ -53,7 +53,9 @@ if(form){
       draft.value=body
       draft.hidden=false
       status.textContent=form.dataset.draft
-      location.href='mailto:'+form.dataset.recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+      const gmail=new URL('https://mail.google.com/mail/')
+      gmail.search=new URLSearchParams({view:'cm',fs:'1',to:form.dataset.recipient,su:subject,body})
+      window.open(gmail.href,'_blank','noopener,noreferrer')
       return
     }
     fallback.hidden=true

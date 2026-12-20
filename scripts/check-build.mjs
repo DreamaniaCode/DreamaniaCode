@@ -15,3 +15,9 @@ for(const path of pages){
  }
 }
 console.log(pages.length+' pages checked')
+
+for(const path of pages){
+ const html=readFileSync('dist/'+path,'utf8')
+ assert(!html.includes('mailto:'),path)
+ assert(html.includes('https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.khalid.wahbi%40gmail.com'),path)
+}
